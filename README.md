@@ -1,0 +1,111 @@
+# AquaNiva Fisheries — Marketing Website
+
+A premium, light-themed, English-only public marketing website for a fisheries and aquaculture organisation, built with **Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind CSS v4, Framer Motion and Lucide icons**.
+
+> **Everything organisation-specific is a placeholder.** The name "AquaNiva Fisheries", phone, email, address, logo, team, testimonials, articles and statistics must be replaced with verified details before launch. See *Before going live* below.
+
+---
+
+## Quick start
+
+```bash
+npm install
+cp .env.example .env.local     # set NEXT_PUBLIC_SITE_URL and (later) CONTACT_WEBHOOK_URL
+npm run dev                    # http://localhost:3000
+```
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` | Production build (all content pages are pre-rendered) |
+| `npm run start` | Serve the production build |
+| `npm run lint` | ESLint (next/core-web-vitals + TypeScript rules) |
+| `npm run typecheck` | `tsc --noEmit` |
+
+Requires Node.js 20.9+.
+
+---
+
+## Navigation
+
+The header holds only: **Logo · Home · About Us · Our Solutions · Fish Species · My Projects** and a blue **Contact Us** button (opens `/contact`). No dropdowns. Gallery, Products and Insights are linked from the footer. Below 1024px the header becomes a hamburger that opens a full-height drawer.
+
+## Pages
+
+Every main page has its own full-screen hero layout (`PageHero` variants: `split`, `image`, `collage`, `centered`); detail pages use a shorter version.
+
+
+| Route | Content |
+|---|---|
+| `/` | Full-screen hero with crossfading photo slider (autoplay, pause, arrows, swipe) · About · Sustainable Fish Hatchery · Solutions · Fish Species (slider) · My Projects (asymmetric grid) · ocean-blue statistics band · Products (slider) · Gallery mosaic with lightbox · Testimonials (swipe) · Insights. No contact section — the Contact Us button goes to `/contact` |
+| `/about` | Introduction, history, vision and mission, values, team, sustainability commitment |
+| `/solutions`, `/solutions/[slug]` | Consultancy, Hatchery Management, Pond Development, Fish Seed Supply, Water Quality Management, Technical Support |
+| `/species`, `/species/[slug]` | Rohu, Catla, Mrigal, Tilapia, Pangasius, Common Carp |
+| `/products`, `/products/[slug]` | Seeds, Fingerlings, Fresh Fish, Feed, Equipment (showcase with enquiry links, no checkout). Linked from the home page and footer |
+| `/projects`, `/projects/[slug]` | My Projects: 6 clearly marked **sample** projects, category filter, detail pages with outcomes |
+| `/gallery` | Featured slider, then category filter, masonry grid and lightbox (linked from the footer) |
+| `/news`, `/news/[slug]` | Articles ("Insights" in the footer) |
+| `/contact` | Dedicated contact page: hero with phone/email buttons, details, map placeholder, enquiry form. `?type=` and `?subject=` pre-fill it |
+| `/privacy-policy`, `/terms` | Template text (needs legal review) |
+
+---
+
+## Project structure
+
+```
+src/
+  app/                   # one folder per route; layout.tsx is the root layout
+    api/contact/route.ts # contact form endpoint
+    sitemap.ts robots.ts icon.svg globals.css
+  components/
+    layout/   Navbar, MobileMenu, Footer (navy)
+    common/   Button, SectionHeading, PageHero, HeroBackdrop, Breadcrumb, Reveal, Carousel, AnimatedCounter, …
+    home/     HeroSection, HeroSlides, FloatingFish, ProjectsSection, AboutSection, HatcherySection, ServicesSection, SpeciesSection,
+              ProductsSection, GallerySection, HomeGallery, StatisticsSection, Testimonials,
+              NewsSection, TeamSection
+    species/ products/ services/ projects/ contact/ news/ gallery/ forms/
+  config/site.ts         # ← organisation name, phone, email, address, socials, map
+  data/                  # ← species, products, services, projects, stats, team, testimonials, articles, gallery, legal
+  i18n/dictionaries/en.ts# ← all UI copy in one file
+  lib/                   # seo, utils, validations, image-loader
+  fonts/                 # self-hosted Plus Jakarta Sans
+```
+
+---
+
+## Before going live (integration checklist)
+
+1. **Organisation details:** edit `src/config/site.ts`. Once verified, set `publishContactInStructuredData: true` to include them in Organization JSON-LD.
+2. **Colours:** tokens live at the top of `src/app/globals.css`: Deep Navy text `#0B2538`, Deep Ocean Blue `#087E9B`, Aqua `#20B8B0`, Sea Green `#2F9E7F`, off-white `#FAFBFA`, light blue surface `#EAF3F5`.
+3. **Logo:** replace `LogoMark` in `src/components/common/Logo.tsx` and `src/app/icon.svg`.
+4. **Contact form:** set `CONTACT_WEBHOOK_URL` to an endpoint that accepts JSON. Until then the form validates and shows an honest "not yet connected" message (the API returns 503). It never shows a false success.
+5. **Statistics:** `src/data/stats.ts` holds **sample** figures (years, species, tonnes per year, customers). Replace them with verified numbers and set `statsAreSample = false` to remove the "sample figures" notes.
+6. **Projects:** `src/data/projects.ts` holds sample projects (locations say "(sample)"). Replace them with real ones and remove `projectsSection.sampleNote` from the dictionary.
+7. **Testimonials and team:** clearly marked demo content. Replace with real people, with consent.
+8. **Articles:** `src/data/articles.ts` holds sample articles. Remove the "Demo content" note in `src/app/news/[slug]/page.tsx` once they are real.
+9. **Map:** paste a Google Maps embed `src` into `siteConfig.contact.mapEmbedUrl`.
+10. **Legal pages:** have `src/data/legal.ts` reviewed and set the "last updated" date.
+11. **Domain:** set `NEXT_PUBLIC_SITE_URL` in production (canonical URLs, sitemap, Open Graph).
+
+---
+
+## Technical notes
+
+- **Rendering:** Server Components by default. Client components: navbar and mobile menu, carousels, home gallery and lightbox (code-split, loads on first click), gallery filter, animated counters, news filter, share links, contact form, WhatsApp button.
+- **Animation:** Framer Motion (`LazyMotion` + `m`, `reducedMotion="user"`) for the nav hover pill, mobile drawer, sliders, lightbox and counters. Scroll fade-ups use CSS scroll-driven animations (no JS). The hero entrance, floating fish, bubbles and card tilt are pure CSS transforms. All motion stops under `prefers-reduced-motion`.
+- **Page transitions:** a CSS fade in `src/app/template.tsx` replays on each navigation.
+- **3D:** deliberately light. The floating fish is an original shaded SVG. Image cards get a gentle perspective tilt on hover. There is no WebGL and no 3D library.
+- **Images:** `next/image` with explicit `sizes`, aspect-ratio containers (no layout shift) and `priority` only on each page's hero.
+- **SEO:** unique titles and descriptions, canonical URLs, Open Graph/Twitter cards, `sitemap.xml`, `robots.txt`, breadcrumbs, JSON-LD (Organization, WebSite, BreadcrumbList, Product, Service, FAQPage, Article). No fake reviews, ratings, prices or addresses are emitted.
+- **Accessibility:** skip link, landmarks, focus-trapped mobile menu (Escape closes), keyboard lightbox, labelled form fields with announced errors, AA-contrast text tints.
+
+---
+
+## Photography
+
+Photos load from **Unsplash** (free licence) and **Wikimedia Commons** (attribution shown on species and product pages). URLs live in `src/data/` and a few section components.
+
+- **Replace before launch** with photos of your own farms, hatchery, team and products (put them in `public/images/` and change the `src`).
+- **Mrigal** uses a stand-in photo; no free-licence photo of *Cirrhinus mrigala* was available.
+- **Team and testimonials** intentionally use initial avatars and farm photos, not stock portraits of strangers.
+- Photos need an internet connection.
