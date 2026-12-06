@@ -32,12 +32,12 @@ The header holds only: **Logo · Home · About Us · Our Solutions · Fish Speci
 
 ## Pages
 
-Every main page has its own full-screen hero layout (`PageHero` variants: `split`, `image`, `collage`, `centered`); detail pages use a shorter version.
+Every page (including detail pages, legal pages and the 404) opens with an **edge-to-edge, full-screen (`100svh`) photographic hero**: heading, subtitle and CTAs sit on the photo over a subtle dark gradient. Pages with several photos use a **Swiper.js** slider (crossfade, 4.5 s autoplay, infinite loop, arrows, pagination, swipe and keyboard); single-photo pages get a slow zoom. Hero photos per page live in `src/data/hero-images.ts`. Text placement varies (`align`: left, center, bottom) so pages stay distinct. The header is transparent with white text over the hero and turns into a white bar on scroll.
 
 
 | Route | Content |
 |---|---|
-| `/` | Full-screen hero with crossfading photo slider (autoplay, pause, arrows, swipe) · About · Sustainable Fish Hatchery · Solutions · Fish Species (slider) · My Projects (asymmetric grid) · ocean-blue statistics band · Products (slider) · Gallery mosaic with lightbox · Testimonials (swipe) · Insights. No contact section — the Contact Us button goes to `/contact` |
+| `/` | Full-screen photo slider hero (4 slides) · About · Sustainable Fish Hatchery · Solutions · Fish Species (slider) · My Projects (asymmetric grid) · ocean-blue statistics band · Products (slider) · Gallery mosaic with lightbox · Testimonials (swipe) · Insights. No contact section — the Contact Us button goes to `/contact` |
 | `/about` | Introduction, history, vision and mission, values, team, sustainability commitment |
 | `/solutions`, `/solutions/[slug]` | Consultancy, Hatchery Management, Pond Development, Fish Seed Supply, Water Quality Management, Technical Support |
 | `/species`, `/species/[slug]` | Rohu, Catla, Mrigal, Tilapia, Pangasius, Common Carp |
@@ -59,13 +59,13 @@ src/
     sitemap.ts robots.ts icon.svg globals.css
   components/
     layout/   Navbar, MobileMenu, Footer (navy)
-    common/   Button, SectionHeading, PageHero, HeroBackdrop, Breadcrumb, Reveal, Carousel, AnimatedCounter, …
-    home/     HeroSection, HeroSlides, FloatingFish, ProjectsSection, AboutSection, HatcherySection, ServicesSection, SpeciesSection,
+    common/   Button, SectionHeading, PageHero, HeroSwiper, Breadcrumb, Reveal, Carousel, AnimatedCounter, …
+    home/     HeroSection, FloatingFish, ProjectsSection, AboutSection, HatcherySection, ServicesSection, SpeciesSection,
               ProductsSection, GallerySection, HomeGallery, StatisticsSection, Testimonials,
               NewsSection, TeamSection
     species/ products/ services/ projects/ contact/ news/ gallery/ forms/
   config/site.ts         # ← organisation name, phone, email, address, socials, map
-  data/                  # ← species, products, services, projects, stats, team, testimonials, articles, gallery, legal
+  data/                  # ← hero-images, species, products, services, projects, stats, team, testimonials, articles, gallery, legal
   i18n/dictionaries/en.ts# ← all UI copy in one file
   lib/                   # seo, utils, validations, image-loader
   fonts/                 # self-hosted Plus Jakarta Sans
@@ -92,6 +92,7 @@ src/
 ## Technical notes
 
 - **Rendering:** Server Components by default. Client components: navbar and mobile menu, carousels, home gallery and lightbox (code-split, loads on first click), gallery filter, animated counters, news filter, share links, contact form, WhatsApp button.
+- **Hero slider:** Swiper 12 (Autoplay, EffectFade, Navigation, Pagination, Keyboard, A11y modules only). Autoplay is off under reduced motion.
 - **Animation:** Framer Motion (`LazyMotion` + `m`, `reducedMotion="user"`) for the nav hover pill, mobile drawer, sliders, lightbox and counters. Scroll fade-ups use CSS scroll-driven animations (no JS). The hero entrance, floating fish, bubbles and card tilt are pure CSS transforms. All motion stops under `prefers-reduced-motion`.
 - **Page transitions:** a CSS fade in `src/app/template.tsx` replays on each navigation.
 - **3D:** deliberately light. The floating fish is an original shaded SVG. Image cards get a gentle perspective tilt on hover. There is no WebGL and no 3D library.

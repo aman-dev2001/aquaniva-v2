@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import { ArrowDown } from "lucide-react";
+import { ButtonLink } from "@/components/common/Button";
+import { heroImages } from "@/data/hero-images";
 import { getDictionary } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
 import type { Locale } from "@/types";
 import { href } from "@/lib/utils";
 import { galleryCategories, galleryItems } from "@/data/gallery";
-import { PageHero } from "@/components/common/PageHero";
+import { HeroActions, PageHero } from "@/components/common/PageHero";
 import Image from "next/image";
 import { Carousel } from "@/components/common/Carousel";
 import { SectionHeading } from "@/components/common/SectionHeading";
@@ -26,19 +29,17 @@ export default async function GalleryPage() {
   return (
     <>
       <PageHero
-        variant="collage"
-        reverse
+        align="center"
         eyebrow="Life on the farm"
         title={t.title}
         lead={t.lead}
         crumbs={[{ label: dict.common.home, href: href(locale) }, { label: t.title }]}
-        image="https://images.unsplash.com/photo-1766744489655-328ec3d4f417?auto=format&fit=crop&w=1920&q=80"
-        imageAlt="Circular fish-farm pens seen from above"
-        images={[
-          { src: "https://images.unsplash.com/photo-1731552467185-aadc0dc27c7e?auto=format&fit=crop&w=1920&q=80", alt: "Young fish in a rearing pond" },
-          { src: "https://images.unsplash.com/photo-1761529729790-b3cdcc25fe24?auto=format&fit=crop&w=1920&q=80", alt: "Fishermen casting nets at dawn" },
-        ]}
-      />
+        images={heroImages.gallery}
+      >
+        <HeroActions>
+          <ButtonLink href="#gallery-browse" size="lg">{t.browseCta}<ArrowDown className="size-4" aria-hidden="true" /></ButtonLink>
+        </HeroActions>
+      </PageHero>
       <section className="section-y overflow-hidden">
         <div className="container-x">
           <SectionHeading eyebrow={t.featuredEyebrow} title={t.featuredTitle} />
@@ -66,7 +67,7 @@ export default async function GalleryPage() {
           </div>
         </div>
       </section>
-      <section className="section-y bg-mist">
+      <section id="gallery-browse" className="section-y scroll-mt-20 bg-mist">
         <div className="container-x">
           <SectionHeading eyebrow={t.browseEyebrow} title={t.browseTitle} />
           <div className="mt-10" />

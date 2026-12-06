@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { heroImages } from "@/data/hero-images";
 import Image from "next/image";
 import { ArrowRight, Check, Eye, Target } from "lucide-react";
 import { getDictionary } from "@/lib/i18n";
@@ -6,7 +7,7 @@ import { buildMetadata } from "@/lib/seo";
 import type { Locale } from "@/types";
 import { href } from "@/lib/utils";
 import { ButtonLink } from "@/components/common/Button";
-import { PageHero } from "@/components/common/PageHero";
+import { HeroActions, PageHero } from "@/components/common/PageHero";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Reveal } from "@/components/common/Reveal";
 import { Icon } from "@/components/common/Icon";
@@ -31,18 +32,16 @@ export default async function AboutPage() {
   return (
     <>
       <PageHero
-        variant="image"
         eyebrow={t.title}
         title={t.heroTitle}
         lead={t.description}
         crumbs={[{ label: dict.common.home, href: href(locale) }, { label: t.title }]}
-        image="https://images.unsplash.com/photo-1758656911249-c0f1af7dcaec?auto=format&fit=crop&w=1920&q=80"
-        imageAlt="Fish-farm cages on a calm lake at sunrise"
+        images={heroImages.about}
       >
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <HeroActions>
           <ButtonLink href="/solutions" size="lg">{dict.nav.solutions}<ArrowRight className="size-4 transition-transform group-hover/btn:translate-x-1" aria-hidden="true" /></ButtonLink>
-          <ButtonLink href="/projects" variant="outline" size="lg" className="bg-white/80">{dict.nav.projects}</ButtonLink>
-        </div>
+          <ButtonLink href="/projects" variant="ghost-light" size="lg">{dict.nav.projects}</ButtonLink>
+        </HeroActions>
       </PageHero>
 
       {/* Introduction */}

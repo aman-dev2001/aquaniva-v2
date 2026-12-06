@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { heroImages } from "@/data/hero-images";
 import { getDictionary } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
 import type { Locale } from "@/types";
@@ -6,7 +7,7 @@ import { href } from "@/lib/utils";
 import { species } from "@/data/species";
 import { ButtonLink } from "@/components/common/Button";
 import { ArrowDown } from "lucide-react";
-import { PageHero } from "@/components/common/PageHero";
+import { HeroActions, PageHero } from "@/components/common/PageHero";
 import { Reveal } from "@/components/common/Reveal";
 import { SpeciesCard } from "@/components/species/SpeciesCard";
 
@@ -24,14 +25,17 @@ export default async function SpeciesPage() {
   return (
     <>
       <PageHero
-        variant="centered"
+        align="center"
         eyebrow="Freshwater species"
         title={t.title}
         lead={t.lead}
         crumbs={[{ label: dict.common.home, href: href(locale) }, { label: t.title }]}
-        images={species.filter((s) => ["rohu", "tilapia", "common-carp"].includes(s.slug)).map((s) => ({ src: s.image.src, alt: s.image.alt[locale] }))}
+        images={heroImages.species}
       >
-        <ButtonLink href="#species-list" size="lg">{dict.common.learnMore}<ArrowDown className="size-4 transition-transform group-hover/btn:translate-y-0.5" aria-hidden="true" /></ButtonLink>
+        <HeroActions>
+          <ButtonLink href="#species-list" size="lg">{dict.common.learnMore}<ArrowDown className="size-4 transition-transform group-hover/btn:translate-y-0.5" aria-hidden="true" /></ButtonLink>
+          <ButtonLink href="/contact?type=seed" variant="ghost-light" size="lg">{dict.common.enquireNow}</ButtonLink>
+        </HeroActions>
       </PageHero>
       <section id="species-list" className="section-y scroll-mt-24 bg-mist">
         <div className="container-x">

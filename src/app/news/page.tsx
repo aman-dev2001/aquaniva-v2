@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { heroImages } from "@/data/hero-images";
 import { getDictionary } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
 import type { Locale } from "@/types";
@@ -27,11 +28,12 @@ export default async function NewsPage() {
   return (
     <>
       <PageHero
+        align="bottom"
         eyebrow="Expert insights"
         title={t.title}
         lead={t.lead}
         crumbs={[{ label: dict.common.home, href: href(locale) }, { label: t.title }]}
-        image="https://images.unsplash.com/photo-1770491525071-7b100e5233dc?auto=format&fit=crop&w=1920&q=80"
+        images={heroImages.news}
       />
       {featured && (
         <section className="section-y pb-0 sm:pb-0 lg:pb-0">

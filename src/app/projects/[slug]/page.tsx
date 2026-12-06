@@ -7,7 +7,7 @@ import { buildMetadata } from "@/lib/seo";
 import type { Locale } from "@/types";
 import { getProject, projects } from "@/data/projects";
 import { ButtonLink } from "@/components/common/Button";
-import { PageHero } from "@/components/common/PageHero";
+import { HeroActions, PageHero } from "@/components/common/PageHero";
 import { Reveal } from "@/components/common/Reveal";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 
@@ -41,14 +41,18 @@ export default async function ProjectDetail({ params }: Props) {
   return (
     <>
       <PageHero
-        fullscreen={false}
+        align="bottom"
         eyebrow={dict.categories.projects[project.category]}
         title={project.name.en}
         lead={project.short.en}
-        image={project.image.src}
-        imageAlt={project.image.alt.en}
+        images={[{ src: project.image.src, alt: project.image.alt.en }]}
         crumbs={[{ label: dict.common.home, href: "/" }, { label: t.title, href: "/projects" }, { label: project.name.en }]}
-      />
+      >
+        <HeroActions>
+          <ButtonLink href={`/contact?type=partnership&subject=${encodeURIComponent(project.name.en)}`} size="lg">{t.discuss}<ArrowRight className="size-4" aria-hidden="true" /></ButtonLink>
+          <span className="inline-flex items-center gap-2 text-sm text-white/85"><MapPin className="size-4" aria-hidden="true" />{project.location.en} · {project.year}</span>
+        </HeroActions>
+      </PageHero>
       <section className="section-y">
         <div className="container-x grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
           <div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { heroImages } from "@/data/hero-images";
 import { getDictionary } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
 import type { Locale } from "@/types";
@@ -6,7 +7,7 @@ import { href } from "@/lib/utils";
 import { products } from "@/data/products";
 import { ButtonLink } from "@/components/common/Button";
 import { ArrowRight } from "lucide-react";
-import { PageHero } from "@/components/common/PageHero";
+import { HeroActions, PageHero } from "@/components/common/PageHero";
 import { Reveal } from "@/components/common/Reveal";
 import { ProductCard } from "@/components/products/ProductCard";
 
@@ -24,15 +25,15 @@ export default async function ProductsPage() {
   return (
     <>
       <PageHero
-        reverse
         eyebrow="Seed · Feed · Fish · Equipment"
         title={t.title}
         lead={t.lead}
         crumbs={[{ label: dict.common.home, href: href(locale) }, { label: t.title }]}
-        image="https://images.unsplash.com/photo-1783408355128-c6a45a91c130?auto=format&fit=crop&w=1920&q=80"
-        imageAlt="Fresh freshwater fish on display"
+        images={heroImages.products}
       >
-        <ButtonLink href="/contact?type=products" size="lg">{dict.common.enquireNow}<ArrowRight className="size-4 transition-transform group-hover/btn:translate-x-1" aria-hidden="true" /></ButtonLink>
+        <HeroActions>
+          <ButtonLink href="/contact?type=products" size="lg">{dict.common.enquireNow}<ArrowRight className="size-4 transition-transform group-hover/btn:translate-x-1" aria-hidden="true" /></ButtonLink>
+        </HeroActions>
       </PageHero>
       <section className="section-y bg-mist">
         <div className="container-x">

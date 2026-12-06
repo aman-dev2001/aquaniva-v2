@@ -47,9 +47,7 @@ export default async function ServiceDetail({ params }: Props) {
       <PageHero
         title={service.name[locale]}
         lead={service.short[locale]}
-        fullscreen={false}
-        image={service.image.src}
-        imageAlt={service.image.alt[locale]}
+        images={[{ src: service.image.src, alt: service.image.alt[locale] }]}
         crumbs={[{ label: dict.common.home, href: href(locale) }, { label: dict.nav.solutions, href: href(locale, "/solutions") }, { label: service.name[locale] }]}
       >
         <ButtonLink href={enquiry} size="lg">{dict.common.enquireNow}<ArrowRight className="size-4" aria-hidden="true" /></ButtonLink>

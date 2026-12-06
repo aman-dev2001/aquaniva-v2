@@ -4,6 +4,7 @@ import { buildMetadata } from "@/lib/seo";
 import type { Locale } from "@/types";
 import { href } from "@/lib/utils";
 import { privacySections } from "@/data/legal";
+import { heroImages } from "@/data/hero-images";
 import { LegalPage } from "@/components/common/LegalPage";
 
 
@@ -22,6 +23,7 @@ export default async function PrivacyPage() {
       crumbs={[{ label: dict.common.home, href: href(locale) }, { label: dict.legal.privacyTitle }]}
       note={dict.legal.draftNote}
       updatedLabel={dict.legal.updated}
+      images={heroImages.privacy}
       sections={privacySections[locale]}
     />
   );

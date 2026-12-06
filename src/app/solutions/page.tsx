@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { heroImages } from "@/data/hero-images";
 import { getDictionary } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
 import type { Locale } from "@/types";
@@ -6,7 +7,7 @@ import { href } from "@/lib/utils";
 import { services } from "@/data/services";
 import { ButtonLink } from "@/components/common/Button";
 import { ArrowRight } from "lucide-react";
-import { PageHero } from "@/components/common/PageHero";
+import { HeroActions, PageHero } from "@/components/common/PageHero";
 import { Reveal } from "@/components/common/Reveal";
 import { ServiceCard } from "@/components/services/ServiceCard";
 
@@ -28,12 +29,14 @@ export default async function ServicesPage() {
         title={t.title}
         lead={t.lead}
         crumbs={[{ label: dict.common.home, href: href(locale) }, { label: t.title }]}
-        image="https://images.unsplash.com/photo-1758535012952-67e5f5f133e7?auto=format&fit=crop&w=1920&q=80"
-        imageAlt="Fish-farm cages and a service boat on open water"
+        images={heroImages.solutions}
       >
-        <ButtonLink href="/contact?type=services" size="lg">{dict.projectsPage.discuss}<ArrowRight className="size-4 transition-transform group-hover/btn:translate-x-1" aria-hidden="true" /></ButtonLink>
+        <HeroActions>
+          <ButtonLink href="/contact?type=services" size="lg">{dict.projectsPage.discuss}<ArrowRight className="size-4 transition-transform group-hover/btn:translate-x-1" aria-hidden="true" /></ButtonLink>
+          <ButtonLink href="#solutions-list" variant="ghost-light" size="lg">{dict.common.learnMore}</ButtonLink>
+        </HeroActions>
       </PageHero>
-      <section className="section-y">
+      <section id="solutions-list" className="section-y scroll-mt-20">
         <div className="container-x">
           <h2 className="sr-only">{t.title}</h2>
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

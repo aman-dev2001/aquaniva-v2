@@ -410,3 +410,16 @@ img[src*="upload.wikimedia.org"] {
 }
 .page-enter { animation: page-enter 0.5s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .page-enter { animation: none; } }
+
+/* ───────── v7: immersive photo heroes ───────── */
+.hero-slide-img { transform: scale(1.06); transition: transform 6s ease-out; }
+.swiper-slide-active .hero-slide-img, .hero-static-img { transform: scale(1); }
+.hero-static-img { animation: kenburns 8s ease-out both; }
+.hero-dot { position: relative; display: inline-flex; height: 1.75rem; align-items: center; cursor: pointer; }
+.hero-dot > span { display: block; height: 3px; width: 18px; border-radius: 999px; background: rgb(255 255 255 / 0.4); transition: width .5s cubic-bezier(.22,1,.36,1), background-color .3s; }
+.hero-dot:hover > span { background: rgb(255 255 255 / 0.7); }
+.hero-dot-active > span { width: 42px; background: #fff; }
+.hero-eyebrow { color: #8be6df; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide-img, .hero-static-img { transform: none !important; transition: none; animation: none; }
+}

@@ -7,7 +7,8 @@ import { buildMetadata } from "@/lib/seo";
 import type { Locale } from "@/types";
 import { href } from "@/lib/utils";
 import { getSpecies, species } from "@/data/species";
-import { Breadcrumb } from "@/components/common/Breadcrumb";
+import { HeroActions, PageHero } from "@/components/common/PageHero";
+import { speciesBackdrops } from "@/data/hero-images";
 import { ButtonLink } from "@/components/common/Button";
 import { Reveal } from "@/components/common/Reveal";
 import { SpeciesCard } from "@/components/species/SpeciesCard";
@@ -37,37 +38,41 @@ export default async function SpeciesDetail({ params }: Props) {
   const dict = getDictionary(locale);
   const t = dict.speciesPage;
   const enquiry = `${href(locale, "/contact")}?type=seed&subject=${encodeURIComponent(`${dict.form.subjectPrefill} ${item.name[locale]}`)}`;
+  const specimen = (
+        <figure className="overflow-hidden rounded-[1.5rem] bg-white text-navy shadow-lift">
+          <div className="relative aspect-[4/3] bg-surface">
+            <Image src={item.image.src} alt={item.image.alt[locale]} fill sizes="(min-width:1024px) 30vw, 100vw" quality={75} className="object-cover" />
+          </div>
+          <figcaption className="flex items-center justify-between gap-3 px-5 py-4 text-sm">
+            <span className="font-semibold italic">{item.scientific}</span>
+            {item.image.credit && (
+              <a href={item.image.credit.href} target="_blank" rel="noopener noreferrer" className="text-xs text-slate hover:text-navy">{item.image.credit.label}</a>
+            )}
+          </figcaption>
+        </figure>
+  );
   const others = species.filter((s) => s.slug !== item.slug).slice(0, 3);
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-gradient-to-b from-surface to-canvas pt-[var(--header-h)]">
-        <div className="container-x grid gap-12 pt-10 pb-16 lg:grid-cols-2 lg:items-center lg:gap-16 lg:pb-24">
-          <div>
-            <Breadcrumb items={[{ label: dict.common.home, href: href(locale) }, { label: t.title, href: href(locale, "/species") }, { label: item.name[locale] }]} tone="dark" />
-            <p className="eyebrow mt-10">{item.group[locale]}</p>
-            <h1 className="mt-4 text-[clamp(2.5rem,1.6rem+3.4vw,4.25rem)] leading-[1.05] font-bold tracking-tight text-navy">{item.name[locale]}</h1>
-            <p className="mt-3 text-lg text-slate italic">{item.scientific}</p>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate">{item.short[locale]}</p>
-            <ButtonLink href={enquiry} size="lg" className="mt-9">
-              {t.seedCta}
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </ButtonLink>
-          </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-surface shadow-lift">
-            <Image src={item.image.src} alt={item.image.alt[locale]} fill priority sizes="(min-width:1024px) 50vw, 100vw" quality={75} className="object-cover" />
-          </div>
-          {item.image.credit && (
-            <a href={item.image.credit.href} target="_blank" rel="noopener noreferrer" className="mt-2 block text-xs text-current opacity-60 hover:opacity-100">
-              {item.image.credit.label}
-            </a>
-          )}
-        </div>
-      </section>
+      <PageHero
+        eyebrow={item.group[locale]}
+        title={item.name[locale]}
+        lead={item.short[locale]}
+        crumbs={[{ label: dict.common.home, href: href(locale) }, { label: t.title, href: href(locale, "/species") }, { label: item.name[locale] }]}
+        images={[{ src: speciesBackdrops[item.slug] ?? item.image.src, alt: `Fish in water — ${item.name[locale]} farming` }]}
+        aside={specimen}
+      >
+        <HeroActions>
+          <ButtonLink href={enquiry} size="lg">{t.seedCta}<ArrowRight className="size-4" aria-hidden="true" /></ButtonLink>
+          <span className="inline-flex items-center text-lg text-white/80 italic">{item.scientific}</span>
+        </HeroActions>
+      </PageHero>
 
       <section className="section-y">
         <div className="container-x grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
           <Reveal>
+            <div className="mb-10 lg:hidden">{specimen}</div>
             <p className="text-xl leading-relaxed text-ink/85 sm:text-2xl sm:leading-relaxed">{item.description[locale]}</p>
           </Reveal>
           <Reveal delay={0.1}>

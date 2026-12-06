@@ -24,7 +24,7 @@ function subscribeScroll(cb: () => void) {
   return () => window.removeEventListener("scroll", cb);
 }
 
-/** Compact, light header: transparent over the light hero, a clean floating white bar once you scroll. */
+/** Compact header: transparent with white text over the photo heroes, a clean floating white bar once you scroll. */
 export function Navbar({ items, labels, siteName }: { locale: Locale; items: NavItem[]; labels: NavbarLabels; siteName: string }) {
   const pathname = usePathname() ?? "/";
   const scrolled = useSyncExternalStore(subscribeScroll, () => window.scrollY > 24, () => false);
@@ -46,7 +46,7 @@ export function Navbar({ items, labels, siteName }: { locale: Locale; items: Nav
           )}
         >
           <Link href="/" className="shrink-0 transition-transform duration-300 hover:scale-[1.02]">
-            <Logo name={siteName} />
+            <Logo name={siteName} tone={solid ? "dark" : "light"} />
           </Link>
 
           <nav aria-label={labels.mainNav} className="hidden lg:block" onMouseLeave={() => setHovered(null)}>
@@ -58,11 +58,11 @@ export function Navbar({ items, labels, siteName }: { locale: Locale; items: Nav
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={cn("relative z-0 inline-flex h-10 items-center px-4 text-[0.94rem] font-medium transition-colors duration-300", active ? "text-navy" : "text-ink/75 hover:text-navy")}
+                      className={cn("relative z-0 inline-flex h-10 items-center px-4 text-[0.94rem] font-medium transition-colors duration-300", solid ? (active ? "text-navy" : "text-ink/75 hover:text-navy") : active ? "text-white" : "text-white/80 hover:text-white")}
                     >
                       {item.label}
                       {(hovered ?? activeHref) === item.href && (
-                        <m.span layoutId="nav-underline" aria-hidden="true" className="absolute inset-x-4 bottom-1 h-[2px] rounded-full bg-gradient-to-r from-ocean to-aqua" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
+                        <m.span layoutId="nav-underline" aria-hidden="true" className={cn("absolute inset-x-4 bottom-1 h-[2px] rounded-full", solid ? "bg-gradient-to-r from-ocean to-aqua" : "bg-[#8be6df]")} transition={{ type: "spring", stiffness: 420, damping: 34 }} />
                       )}
                     </Link>
                   </li>
@@ -82,7 +82,7 @@ export function Navbar({ items, labels, siteName }: { locale: Locale; items: Nav
               aria-label={labels.openMenu}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
-              className="group grid size-11 place-items-center rounded-full text-navy transition-colors hover:bg-surface lg:hidden"
+              className={cn("group grid size-11 place-items-center rounded-full transition-colors lg:hidden", solid ? "text-navy hover:bg-surface" : "text-white hover:bg-white/15")}
             >
               <span aria-hidden="true" className="flex w-6 flex-col items-end gap-[5px]">
                 <span className="h-0.5 w-6 rounded-full bg-current transition-all duration-300 group-hover:w-4" />
