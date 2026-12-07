@@ -94,6 +94,12 @@ src/
 
 - **Rendering:** Server Components by default. Client components: navbar and mobile menu, carousels, home gallery and lightbox (code-split, loads on first click), gallery filter, animated counters, news filter, share links, contact form, WhatsApp button.
 - **Carousels:** one shared Swiper-based `Carousel` (species, products, gallery featured) plus the testimonial slider: circular arrows, slide counter + progress bar, autoplay, loop/rewind, keyboard and swipe; slides not fully in view are slightly scaled down and faded.
+- **Scroll animation layer (GSAP + ScrollTrigger + Lenis):** `src/components/common/ScrollAnimations.tsx`, mounted once in the root layout. It only animates existing elements:
+  - Lenis smooth scrolling (synced with GSAP's ticker; paused while the mobile menu or lightbox locks the page)
+  - `<Reveal>` blocks fade / slide / scale in with their existing stagger delays; section headings (eyebrow → title → intro) and card grids stagger in
+  - `<Parallax>` image frames drift and open with a soft clip reveal; hero backgrounds drift and hero text eases away; decorative blobs float
+  - on screens ≥ 1024px the hero is pinned and the next section slides over it; dark colour bands widen as they enter; the About timeline line draws while scrolling
+  - everything is rebuilt per route in a `gsap.context` and reverted on navigation; `prefers-reduced-motion` disables smooth scrolling and all motion (content stays visible). An inline script hides reveal targets before first paint only when motion is allowed, with a failsafe if scripts don't load.
 - **Hero slider:** Swiper 12 (Autoplay, EffectFade, Navigation, Pagination, Keyboard, A11y modules only). Autoplay is off under reduced motion.
 - **Animation:** Framer Motion (`LazyMotion` + `m`, `reducedMotion="user"`): staggered scroll reveals (`Reveal`), image parallax (`Parallax`), nav underline, mobile drawer, lightbox and counters. The hero entrance, floating fish, bubbles and card tilt are pure CSS transforms. All motion stops under `prefers-reduced-motion`.
 - **Page transitions:** a CSS fade in `src/app/template.tsx` replays on each navigation.

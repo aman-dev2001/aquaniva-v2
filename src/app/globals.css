@@ -122,12 +122,12 @@
 }
 
 @utility section-y {
-  padding-block: 3.75rem;
+  padding-block: 3.25rem;
   @media (width >= 768px) {
-    padding-block: 4.75rem;
+    padding-block: 4rem;
   }
   @media (width >= 1280px) {
-    padding-block: 5.5rem;
+    padding-block: 4.5rem;
   }
 }
 
@@ -459,3 +459,18 @@ img[src*="upload.wikimedia.org"] {
 .premium-swiper-centered .swiper-slide:not(.swiper-slide-active) { opacity: .45; transform: scale(.9); }
 .premium-swiper.premium-swiper-centered .swiper-slide.swiper-slide-active { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .premium-swiper .swiper-slide { transition: none; } }
+
+/* ───────── GSAP scroll layer (initial states only — no design change) ───────── */
+/* Set before paint by an inline script when motion is allowed, so reveals never flash. */
+html.gsap-anim [data-reveal]:not(.is-revealed) { opacity: 0; visibility: hidden; }
+html.gsap-anim [data-reveal="up"]:not(.is-revealed) { transform: translate3d(0, 28px, 0); }
+html.gsap-anim [data-reveal="left"]:not(.is-revealed) { transform: translate3d(-36px, 0, 0); }
+html.gsap-anim [data-reveal="right"]:not(.is-revealed) { transform: translate3d(36px, 0, 0); }
+html.gsap-anim [data-reveal="scale"]:not(.is-revealed) { transform: scale(0.94); }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis.lenis-scrolling iframe { pointer-events: none; }

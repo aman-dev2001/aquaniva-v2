@@ -11,6 +11,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/common/MotionProvider";
 import { WhatsAppButton } from "@/components/common/WhatsAppButton";
 import { JsonLd } from "@/components/common/JsonLd";
+import { ScrollAnimations } from "@/components/common/ScrollAnimations";
 
 const jakarta = localFont({
   src: "../fonts/PlusJakartaSans-Variable.woff2",
@@ -39,7 +40,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={jakarta.variable}>
+    <html lang="en" className={jakarta.variable} suppressHydrationWarning>
+      <head>
+        {/* Hide reveal targets before first paint only when motion is allowed; failsafe shows them if scripts never run. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('gsap-anim');setTimeout(function(){if(!window.__gsapReady)d.classList.remove('gsap-anim')},4000)}}catch(e){}})();",
+          }}
+        />
+      </head>
       <body className="min-h-dvh bg-canvas font-sans">
         <a href="#main" className="sr-only z-[100] rounded-full bg-navy px-5 py-3 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
           {dict.nav.skip}
@@ -56,6 +66,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </main>
           <Footer dict={dict} />
           <WhatsAppButton label={dict.common.whatsapp} />
+          <ScrollAnimations />
         </MotionProvider>
         <JsonLd data={[organizationJsonLd("en"), websiteJsonLd("en")]} />
       </body>
