@@ -11,7 +11,7 @@ export function ServiceCard({ service, locale, learnMore, index = 0 }: { service
   const a = accent(index);
   return (
     <article className="ring-grad group relative flex h-full flex-col rounded-[1.75rem] bg-white shadow-soft ring-1 ring-line transition-[transform,box-shadow] duration-500 ease-out-soft hover:-translate-y-2 hover:shadow-lift">
-      <div className="relative aspect-[16/10] overflow-hidden rounded-t-[1.75rem] bg-surface">
+      <div className="relative aspect-[16/9] overflow-hidden rounded-t-[1.75rem] bg-surface">
         <Image src={service.image.src} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" quality={65} className="object-cover transition-transform duration-[1000ms] ease-out-soft group-hover:scale-110" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy/40 to-transparent" />
         <span className="glass absolute top-4 right-4 rounded-full px-3 py-1 text-xs font-bold text-white tabular-nums">{String(index + 1).padStart(2, "0")}</span>
