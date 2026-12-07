@@ -1,23 +1,39 @@
-import type { CSSProperties, ReactNode } from "react";
-import { cn } from "@/lib/utils";
+"use client";
+
+import type { ReactNode } from "react";
+import * as m from "framer-motion/m";
 
 interface RevealProps {
   children: ReactNode;
-  /** Stagger offset in seconds-equivalent (0–0.3); shifts where in the scroll range the reveal plays. */
+  /** Delay in seconds — pass i * 0.06 for staggered grids. */
   delay?: number;
   className?: string;
   as?: "div" | "li" | "section" | "article";
+  /** Direction the element rises from. */
+  from?: "up" | "left" | "right" | "scale";
 }
 
+const offsets = {
+  up: { y: 28 },
+  left: { x: -36 },
+  right: { x: 36 },
+  scale: { scale: 0.94 },
+} as const;
+
 /**
- * Scroll-triggered fade-up with zero JavaScript, using CSS scroll-driven animations
- * (`animation-timeline: view()`). Browsers without support — and users who prefer
- * reduced motion — simply see the content, so nothing is ever hidden.
- * Framer Motion is reserved for interactive components (menus, carousel, lightbox, filters).
+ * Scroll reveal (Framer Motion, whileInView, plays once). MotionConfig reducedMotion="user"
+ * turns the movement off for people who prefer reduced motion.
  */
-export function Reveal({ children, delay = 0, className, as: Tag = "div" }: RevealProps) {
+export function Reveal({ children, delay = 0, className, as = "div", from = "up" }: RevealProps) {
+  const Tag = m[as];
   return (
-    <Tag className={cn("reveal", className)} style={{ "--reveal-offset": `${Math.round(delay * 100)}%` } as CSSProperties}>
+    <Tag
+      className={className}
+      initial={{ opacity: 0, ...offsets[from] }}
+      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+      transition={{ duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] }}
+    >
       {children}
     </Tag>
   );

@@ -1,41 +1,55 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Fish } from "lucide-react";
 import type { Locale, Species } from "@/types";
-import { href } from "@/lib/utils";
+import { cn, href } from "@/lib/utils";
+import { accent } from "@/lib/palette";
 
-/** Image-led species card: tall photo with name overlay, description and link below. */
-export function SpeciesCard({ item, locale, learnMore }: { item: Species; locale: Locale; learnMore: string }) {
+/** Image-led species card: tall photo, glass badge, colour-tinted gradient, details that rise on hover. */
+export function SpeciesCard({ item, locale, learnMore, index = 0 }: { item: Species; locale: Locale; learnMore: string; index?: number }) {
+  const a = accent(index);
+  const fact = item.facts[0];
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-white ring-1 ring-line transition-all duration-500 ease-out-soft hover:-translate-y-1.5 hover:shadow-lift hover:ring-ocean/20">
-      <div className="relative aspect-[4/3.2] overflow-hidden bg-surface">
-        <Image
-          src={item.image.src}
-          alt={item.image.alt[locale]}
-          fill
-          sizes="(min-width: 1280px) 400px, (min-width: 768px) 45vw, 100vw"
-          quality={70}
-          className="object-cover transition-transform duration-[900ms] ease-out-soft group-hover:scale-[1.07]"
-        />
-        <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ocean-ink backdrop-blur">
-          {item.group[locale]}
-        </span>
-        <span className="absolute top-4 right-4 grid size-10 translate-y-1 place-items-center rounded-full bg-white text-ocean opacity-0 shadow-soft transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:opacity-100">
-          <ArrowUpRight className="size-5" aria-hidden="true" />
-        </span>
-      </div>
-      <div className="flex flex-1 flex-col p-6">
-      <h3 className="text-xl font-bold tracking-tight text-navy sm:text-2xl">
-        <Link href={href(locale, `/species/${item.slug}`)} className="after:absolute after:inset-0 after:content-['']">
-          {item.name[locale]}
-        </Link>
-      </h3>
-      <p className="mt-1 text-sm text-slate italic">{item.scientific}</p>
-      <p className="mt-3 line-clamp-3 flex-1 leading-relaxed text-slate">{item.short[locale]}</p>
-      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ocean-ink">
-        {learnMore}
-        <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+    <article className="group relative isolate flex aspect-[4/5] h-full w-full flex-col justify-end overflow-hidden rounded-[2rem] bg-navy text-white shadow-soft transition-[transform,box-shadow] duration-700 ease-out-soft hover:-translate-y-2 hover:shadow-[0_30px_60px_-25px_rgb(5_55_66/.6)]">
+      <Image
+        src={item.image.src}
+        alt={item.image.alt[locale]}
+        fill
+        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 90vw"
+        quality={72}
+        className="-z-20 object-cover transition-transform duration-[1200ms] ease-out-soft group-hover:scale-110"
+      />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950 via-navy-950/45 to-transparent" />
+      <div aria-hidden="true" className={cn("absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t opacity-40 mix-blend-soft-light transition-opacity duration-700 group-hover:opacity-80", a.grad)} />
+
+      <span className="glass absolute top-5 left-5 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold">
+        <Fish className="size-3.5" aria-hidden="true" />
+        {item.group[locale]}
       </span>
+      <span className={cn("absolute top-5 right-5 grid size-11 place-items-center rounded-full bg-gradient-to-br text-white transition-transform duration-500 group-hover:rotate-45", a.grad, a.glow)}>
+        <ArrowUpRight className="size-5" aria-hidden="true" />
+      </span>
+
+      <div className="p-6 sm:p-7">
+        <p className="text-sm text-white/70 italic">{item.scientific}</p>
+        <h3 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-[1.7rem]">
+          <Link href={href(locale, `/species/${item.slug}`)} className="after:absolute after:inset-0 after:content-['']">
+            {item.name[locale]}
+          </Link>
+        </h3>
+        <div className="grid transition-[grid-template-rows] duration-700 ease-out-soft lg:grid-rows-[0fr] lg:group-hover:grid-rows-[1fr] lg:group-focus-within:grid-rows-[1fr]">
+          <div className="overflow-hidden">
+            <p className="pt-3 text-[0.95rem] leading-relaxed text-white/80">{item.short[locale]}</p>
+          </div>
+        </div>
+        <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/15 pt-4 text-sm">
+          {fact && (
+            <span className="text-white/75">
+              {fact.label[locale]}: <strong className="font-semibold text-white">{fact.value[locale]}</strong>
+            </span>
+          )}
+          <span className="ml-auto font-semibold text-[#8be6df]">{learnMore}</span>
+        </div>
       </div>
     </article>
   );

@@ -11,8 +11,9 @@ import { ArticleCard } from "@/components/news/ArticleCard";
 export function NewsSection({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const t = dict.newsSection;
   return (
-    <section className="section-y">
-      <div className="container-x">
+    <section className="section-y relative overflow-hidden">
+      <div aria-hidden="true" className="absolute -top-24 right-0 size-96 rounded-full bg-sky/10 blur-3xl" />
+      <div className="container-x relative">
         <SectionHeading
           eyebrow={t.eyebrow}
           title={t.title}
@@ -24,13 +25,27 @@ export function NewsSection({ locale, dict }: { locale: Locale; dict: Dictionary
             </ButtonLink>
           }
         />
-        <ul className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
-          {sortedArticles.slice(0, 3).map((a, i) => (
-            <Reveal as="li" key={a.slug} delay={i * 0.08}>
-              <ArticleCard article={a} locale={locale} categoryLabel={dict.categories.articles[a.category]} readMore={dict.common.readMore} />
-            </Reveal>
-          ))}
-        </ul>
+        <div className="mt-10 grid gap-6 lg:grid-cols-12">
+          {(() => {
+            const [lead, ...rest] = sortedArticles.slice(0, 4);
+            return (
+              <>
+                {lead && (
+                  <Reveal className="lg:col-span-7" from="left">
+                    <ArticleCard variant="featured" article={lead} locale={locale} categoryLabel={dict.categories.articles[lead.category]} readMore={dict.common.readMore} />
+                  </Reveal>
+                )}
+                <ul className="flex flex-col gap-4 lg:col-span-5">
+                  {rest.map((a, i) => (
+                    <Reveal as="li" key={a.slug} delay={i * 0.08} from="right">
+                      <ArticleCard variant="compact" index={i + 1} article={a} locale={locale} categoryLabel={dict.categories.articles[a.category]} readMore={dict.common.readMore} />
+                    </Reveal>
+                  ))}
+                </ul>
+              </>
+            );
+          })()}
+        </div>
       </div>
     </section>
   );

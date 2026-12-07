@@ -20,6 +20,13 @@
   --ocean-ink: #076e88;
   --aqua-ink: #127873;
   --line: #dde8e6;
+  --emerald: #0f9f6e; /* Emerald green */
+  --emerald-ink: #0b7a55;
+  --sky: #38b6e8; /* Sky blue */
+  --sky-50: #e8f6fd;
+  --coral: #ff7a5c; /* Subtle coral accent */
+  --coral-ink: #c4462a;
+  --deep: #053742; /* Deep teal for dark bands */
   --white: #ffffff;
   --radius-card: 1.25rem;
   --container: 1280px;
@@ -45,6 +52,13 @@
   --color-ink: var(--ink);
   --color-slate: var(--slate);
   --color-line: var(--line);
+  --color-emerald: var(--emerald);
+  --color-emerald-ink: var(--emerald-ink);
+  --color-sky: var(--sky);
+  --color-sky-50: var(--sky-50);
+  --color-coral: var(--coral);
+  --color-coral-ink: var(--coral-ink);
+  --color-deep: var(--deep);
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --shadow-soft: var(--shadow-soft);
   --shadow-lift: var(--shadow-lift);
@@ -236,7 +250,7 @@
 /* Unified grade for stock photography so photos from different sources feel like one set */
 img[src*="images.unsplash.com"],
 img[src*="upload.wikimedia.org"] {
-  filter: saturate(0.9) contrast(1.05) brightness(0.98);
+  filter: saturate(1.08) contrast(1.04);
 }
 
 /* Service marquee (homepage, under the hero) */
@@ -423,3 +437,25 @@ img[src*="upload.wikimedia.org"] {
 @media (prefers-reduced-motion: reduce) {
   .hero-slide-img, .hero-static-img { transform: none !important; transition: none; animation: none; }
 }
+
+
+/* ───────── v8: colour, gradients, glass ───────── */
+.bg-ocean-grad { background-image: linear-gradient(135deg, #076e88 0%, #0b8fa6 45%, #1aa9a1 100%); }
+.bg-lagoon-grad { background-image: linear-gradient(135deg, #0a6f7d 0%, #0f9f8a 55%, #12a56f 100%); }
+.bg-deep-grad { background-image: radial-gradient(120% 90% at 85% 0%, rgb(32 184 176 / 0.28) 0%, transparent 55%), radial-gradient(90% 80% at 0% 100%, rgb(56 182 232 / 0.22) 0%, transparent 60%), linear-gradient(160deg, #052a35 0%, #053742 45%, #06404a 100%); }
+.bg-sky-soft { background-image: radial-gradient(80% 60% at 100% 0%, rgb(56 182 232 / 0.14), transparent 60%), radial-gradient(70% 60% at 0% 100%, rgb(15 159 110 / 0.1), transparent 60%), linear-gradient(180deg, #f3fafc 0%, #eef8f6 100%); }
+.bg-dots { background-image: radial-gradient(rgb(8 126 155 / 0.14) 1px, transparent 1.2px); background-size: 22px 22px; }
+.glass { background: rgb(255 255 255 / 0.12); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border: 1px solid rgb(255 255 255 / 0.22); }
+.glass-light { background: rgb(255 255 255 / 0.72); backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); border: 1px solid rgb(255 255 255 / 0.8); }
+.text-gradient-lagoon { background: linear-gradient(100deg, #8be6df 0%, #a7f3d0 60%, #bae6fd 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* gradient ring that appears on hover */
+.ring-grad { position: relative; }
+.ring-grad::before { content: ""; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; background: linear-gradient(135deg, var(--ocean), var(--aqua), var(--emerald)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .5s ease; pointer-events: none; z-index: 2; }
+.ring-grad:hover::before, .ring-grad:focus-within::before { opacity: 1; }
+
+/* Premium carousels: slides not fully in view recede slightly */
+.premium-swiper .swiper-slide { transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+.premium-swiper .swiper-slide:not(.swiper-slide-fully-visible) { opacity: .5; transform: scale(.96); }
+.premium-swiper-centered .swiper-slide:not(.swiper-slide-active) { opacity: .45; transform: scale(.9); }
+.premium-swiper.premium-swiper-centered .swiper-slide.swiper-slide-active { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .premium-swiper .swiper-slide { transition: none; } }

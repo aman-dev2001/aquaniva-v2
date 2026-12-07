@@ -12,7 +12,7 @@ const icons: Record<string, typeof Award> = { years: Award, species: Fish, produ
 export function StatisticsSection({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const t = dict.achievements;
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-to-br from-ocean-ink via-ocean to-[#0b8f9a] py-16 text-white sm:py-20">
+    <section className="relative isolate overflow-hidden bg-lagoon-grad py-16 text-white sm:py-20">
       <svg aria-hidden="true" className="absolute inset-0 -z-10 h-full w-full text-white/[0.07]" viewBox="0 0 1440 400" preserveAspectRatio="none" fill="none" stroke="currentColor" strokeWidth="1.5">
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <path key={i} d={`M0 ${60 + i * 60} C240 ${20 + i * 60} 480 ${110 + i * 60} 720 ${60 + i * 60} S1200 ${20 + i * 60} 1440 ${70 + i * 60}`} />
@@ -31,7 +31,7 @@ export function StatisticsSection({ locale, dict }: { locale: Locale; dict: Dict
           {stats.map((s, i) => {
             const Icon = icons[s.key] ?? Award;
             return (
-              <Reveal key={s.key} delay={i * 0.06} className="flex flex-col bg-ocean-ink/40 p-6 backdrop-blur-sm transition-colors duration-500 hover:bg-ocean-ink/20 sm:p-8">
+              <Reveal key={s.key} delay={i * 0.06} className="flex flex-col bg-white/[0.06] p-6 backdrop-blur-sm transition-colors duration-500 hover:bg-white/[0.14] sm:p-8">
                 <dt className="order-2 mt-2 text-sm font-medium text-white/80 sm:text-base">{s.label[locale]}</dt>
                 <dd className="order-1 flex flex-col gap-4 text-[clamp(2rem,1.5rem+2.2vw,3.25rem)] leading-none font-extrabold tracking-tight tabular-nums">
                   <Icon className="size-6 text-white/80" aria-hidden="true" strokeWidth={1.75} />

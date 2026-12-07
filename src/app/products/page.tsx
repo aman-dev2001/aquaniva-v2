@@ -40,8 +40,8 @@ export default async function ProductsPage() {
           <h2 className="sr-only">{t.title}</h2>
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {products.map((p, i) => (
-              <Reveal as="li" key={p.slug} delay={(i % 3) * 0.08}>
-                <ProductCard product={p} locale={locale} labels={{ viewDetails: dict.common.viewDetails, enquireNow: dict.common.enquireNow, subjectPrefill: dict.form.subjectPrefill }} />
+              <Reveal as="li" key={p.slug} delay={(i % 3) * 0.08} className={i === 0 ? "lg:col-span-2" : ""}>
+                <ProductCard index={i} feature={i === 0} product={p} locale={locale} labels={{ viewDetails: dict.common.viewDetails, enquireNow: dict.common.enquireNow, subjectPrefill: dict.form.subjectPrefill }} />
               </Reveal>
             ))}
           </ul>

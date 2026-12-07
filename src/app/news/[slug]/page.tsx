@@ -73,8 +73,8 @@ export default async function ArticlePage({ params }: Props) {
         <div className="container-x">
           <h2 className="text-3xl font-bold tracking-tight">{dict.newsPage.relatedTitle}</h2>
           <ul className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
-            {related.map((a) => (
-              <li key={a.slug}><ArticleCard article={a} locale={locale} categoryLabel={dict.categories.articles[a.category]} readMore={dict.common.readMore} /></li>
+            {related.map((a, i) => (
+              <li key={a.slug}><ArticleCard index={i} article={a} locale={locale} categoryLabel={dict.categories.articles[a.category]} readMore={dict.common.readMore} /></li>
             ))}
           </ul>
         </div>

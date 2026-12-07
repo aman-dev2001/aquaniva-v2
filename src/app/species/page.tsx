@@ -40,10 +40,10 @@ export default async function SpeciesPage() {
       <section id="species-list" className="section-y scroll-mt-24 bg-mist">
         <div className="container-x">
           <h2 className="sr-only">{t.title}</h2>
-          <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
+          <ul className="grid gap-6 pb-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {species.map((s, i) => (
-              <Reveal as="li" key={s.slug} delay={(i % 3) * 0.08}>
-                <SpeciesCard item={s} locale={locale} learnMore={dict.common.learnMore} />
+              <Reveal as="li" key={s.slug} delay={(i % 3) * 0.08} className={i % 3 === 1 ? "lg:translate-y-12" : ""}>
+                <SpeciesCard index={i} item={s} locale={locale} learnMore={dict.common.learnMore} />
               </Reveal>
             ))}
           </ul>

@@ -1,87 +1,90 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { A11y, Autoplay, Keyboard, Navigation } from "swiper/modules";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import "swiper/css";
 import { cn } from "@/lib/utils";
+
+type PerView = { base: number; sm?: number; lg?: number; xl?: number };
 
 interface Props {
   items: { key: string; node: ReactNode }[];
   labels: { previous: string; next: string; region: string };
-  /** Tailwind width classes for each slide, mobile-first. */
-  itemClassName?: string;
+  /** Slides visible per breakpoint; fractions let the next card peek in on purpose. */
+  perView?: PerView;
   tone?: "light" | "dark";
+  /** Centre mode: the active slide is full size, neighbours are scaled down and faded. */
+  centered?: boolean;
+  loop?: boolean;
+  autoplay?: number | false;
+  gap?: number;
 }
 
 /**
- * Lightweight carousel built on native horizontal scroll + CSS scroll-snap:
- * touch swipe and trackpad work natively, arrows scroll by one card, and a progress bar
- * shows position. No dependencies; content stays server-rendered.
+ * Premium Swiper carousel shared by species, products and gallery: circular arrows,
+ * a progress bar with a slide counter, keyboard + swipe, optional autoplay and loop,
+ * and a subtle scale/opacity treatment on slides that aren't fully in view.
  */
-export function Carousel({ items, labels, itemClassName = "w-[82%] sm:w-[46%] lg:w-[31.5%]", tone = "light" }: Props) {
-  const track = useRef<HTMLUListElement>(null);
-  const [state, setState] = useState({ start: true, end: false, progress: 0 });
-
-  const update = useCallback(() => {
-    const el = track.current;
-    if (!el) return;
-    const max = el.scrollWidth - el.clientWidth;
-    setState({ start: el.scrollLeft <= 4, end: el.scrollLeft >= max - 4, progress: max > 0 ? el.scrollLeft / max : 1 });
-  }, []);
-
-  useEffect(() => {
-    const el = track.current;
-    if (!el) return;
-    const frame = requestAnimationFrame(update);
-    el.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      cancelAnimationFrame(frame);
-      el.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, [update]);
-
-  const step = (dir: 1 | -1) => {
-    const el = track.current;
-    const first = el?.querySelector("li");
-    if (!el || !first) return;
-    el.scrollBy({ left: dir * (first.getBoundingClientRect().width + 24), behavior: "smooth" });
-  };
-
+export function Carousel({ items, labels, perView = { base: 1.12, sm: 2.1, lg: 3 }, tone = "light", centered = false, loop = false, autoplay = 5500, gap = 24 }: Props) {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const [index, setIndex] = useState(0);
+  const count = items.length;
+  const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const dark = tone === "dark";
+  const breakpoints: Record<number, { slidesPerView: number }> = {};
+  if (perView.sm) breakpoints[640] = { slidesPerView: perView.sm };
+  if (perView.lg) breakpoints[1024] = { slidesPerView: perView.lg };
+  if (perView.xl) breakpoints[1280] = { slidesPerView: perView.xl };
   const btn = cn(
-    "grid size-12 place-items-center rounded-full transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-35",
-    tone === "light" ? "bg-white text-navy shadow-soft ring-1 ring-line enabled:hover:bg-navy enabled:hover:text-white" : "bg-white/10 text-white ring-1 ring-white/20 enabled:hover:bg-aqua enabled:hover:text-navy-950",
+    "grid size-12 place-items-center rounded-full transition-all duration-300 disabled:opacity-35 [&.swiper-button-disabled]:opacity-35",
+    dark ? "bg-white/10 text-white ring-1 ring-white/25 backdrop-blur-md hover:bg-white hover:text-navy" : "bg-white text-navy shadow-soft ring-1 ring-line hover:bg-gradient-to-br hover:from-ocean hover:to-aqua hover:text-white hover:ring-transparent",
   );
 
   return (
-    <div role="region" aria-roledescription="carousel" aria-label={labels.region}>
-      <ul
-        ref={track}
-        className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-6 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:scroll-px-8 sm:px-8 xl:mx-0 xl:scroll-px-0 xl:px-0"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowRight") step(1);
-          if (e.key === "ArrowLeft") step(-1);
-        }}
+    <div role="region" aria-roledescription="carousel" aria-label={labels.region} className={cn("premium-swiper", centered && "premium-swiper-centered")}>
+      <Swiper
+        modules={[A11y, Autoplay, Keyboard, Navigation]}
+        className="!overflow-visible"
+        spaceBetween={gap}
+        slidesPerView={perView.base}
+        centeredSlides={centered}
+        breakpoints={breakpoints}
+        loop={loop}
+        rewind={!loop}
+        speed={700}
+        grabCursor
+        watchSlidesProgress
+        keyboard={{ enabled: true, onlyInViewport: true }}
+        autoplay={autoplay && !reduced ? { delay: autoplay, disableOnInteraction: false, pauseOnMouseEnter: true } : false}
+        navigation={{ prevEl: `.cp-${uid}`, nextEl: `.cn-${uid}` }}
+        a11y={{ prevSlideMessage: labels.previous, nextSlideMessage: labels.next }}
+        onSlideChange={(s) => setIndex(s.realIndex)}
       >
-        {items.map((it) => (
-          <li key={it.key} className={cn("shrink-0 snap-start", itemClassName)}>
-            {it.node}
-          </li>
+        {items.map((item) => (
+          <SwiperSlide key={item.key} className="!h-auto">
+            {item.node}
+          </SwiperSlide>
         ))}
-      </ul>
-      <div className="mt-8 flex items-center gap-6">
-        <div className={cn("relative h-[3px] flex-1 overflow-hidden rounded-full", tone === "light" ? "bg-line" : "bg-white/15")}>
+      </Swiper>
+
+      <div className="mt-9 flex items-center gap-6">
+        <p className={cn("shrink-0 text-sm font-semibold tabular-nums", dark ? "text-white" : "text-navy")}>
+          {String(index + 1).padStart(2, "0")}
+          <span className={dark ? "text-white/50" : "text-slate"}> / {String(count).padStart(2, "0")}</span>
+        </p>
+        <div className={cn("relative h-[3px] flex-1 overflow-hidden rounded-full", dark ? "bg-white/15" : "bg-line")}>
           <span
-            className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-ocean to-aqua transition-[width] duration-300"
-            style={{ width: `${Math.max(12, state.progress * 100)}%` }}
+            className={cn("absolute inset-y-0 left-0 rounded-full transition-[width] duration-700 ease-out-soft", dark ? "bg-gradient-to-r from-aqua to-sky" : "bg-gradient-to-r from-ocean via-aqua to-emerald")}
+            style={{ width: `${((index + 1) / count) * 100}%` }}
           />
         </div>
-        <div className="flex gap-2">
-          <button type="button" className={btn} onClick={() => step(-1)} disabled={state.start} aria-label={labels.previous}>
+        <div className="flex shrink-0 gap-3">
+          <button type="button" aria-label={labels.previous} className={cn(`cp-${uid}`, btn)}>
             <ArrowLeft className="size-5" aria-hidden="true" />
           </button>
-          <button type="button" className={btn} onClick={() => step(1)} disabled={state.end} aria-label={labels.next}>
+          <button type="button" aria-label={labels.next} className={cn(`cn-${uid}`, btn)}>
             <ArrowRight className="size-5" aria-hidden="true" />
           </button>
         </div>

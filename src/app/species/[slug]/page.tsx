@@ -98,9 +98,9 @@ export default async function SpeciesDetail({ params }: Props) {
       <section className="section-y bg-mist">
         <div className="container-x">
           <h2 className="text-3xl font-bold tracking-tight">{t.other}</h2>
-          <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
-            {others.map((s) => (
-              <li key={s.slug}><SpeciesCard item={s} locale={locale} learnMore={dict.common.learnMore} /></li>
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
+            {others.map((s, i) => (
+              <li key={s.slug}><SpeciesCard index={i} item={s} locale={locale} learnMore={dict.common.learnMore} /></li>
             ))}
           </ul>
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Autoplay, EffectFade, Keyboard, Navigation, Pagination } from "swiper/modules";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -10,6 +10,7 @@ import "swiper/css/effect-fade";
 import type { HeroImage } from "./PageHero";
 
 const DELAY = 4500;
+const CIRC = 2 * Math.PI * 25;
 
 /**
  * Full-bleed background slider (Swiper): crossfade, ~4.5s autoplay, infinite loop, arrows + pagination.
@@ -18,6 +19,7 @@ const DELAY = 4500;
 export function HeroSwiper({ images, labels }: { images: HeroImage[]; labels: { previous: string; next: string; slide: string } }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const [active, setActive] = useState(0);
+  const ring = useRef<SVGCircleElement>(null);
   const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   return (
@@ -42,6 +44,9 @@ export function HeroSwiper({ images, labels }: { images: HeroImage[]; labels: { 
         }}
         a11y={{ prevSlideMessage: labels.previous, nextSlideMessage: labels.next }}
         onSlideChange={(s) => setActive(s.realIndex)}
+        onAutoplayTimeLeft={(_, __, progress) => {
+          if (ring.current) ring.current.style.strokeDashoffset = String(CIRC * progress);
+        }}
       >
         {images.map((img, i) => (
           <SwiperSlide key={img.src} className="!h-full">
@@ -65,15 +70,31 @@ export function HeroSwiper({ images, labels }: { images: HeroImage[]; labels: { 
       {/* controls */}
       <div className="absolute inset-x-0 bottom-6 z-20 sm:bottom-9">
         <div className="container-x flex items-center justify-between gap-4">
-          <p className="hidden max-w-xs truncate text-sm font-medium text-white/80 sm:block">{images[active]?.caption}</p>
+          <div className="hidden items-center gap-4 sm:flex">
+            <p className="text-sm font-semibold text-white tabular-nums">
+              {String(active + 1).padStart(2, "0")}
+              <span className="text-white/50"> / {String(images.length).padStart(2, "0")}</span>
+            </p>
+            <span aria-hidden="true" className="h-px w-10 bg-white/40" />
+            <p className="max-w-xs truncate text-sm font-medium text-white/80">{images[active]?.caption}</p>
+          </div>
           <div className="flex items-center gap-4 max-sm:w-full max-sm:justify-between">
             <div className={`hd-${uid} flex items-center gap-2`} />
-            <div className="flex gap-2">
-              <button type="button" aria-label={labels.previous} className={`hp-${uid} grid size-11 place-items-center rounded-full border border-white/35 text-white backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white hover:text-navy`}>
+            <div className="flex items-center gap-2.5">
+              <button type="button" aria-label={labels.previous} className={`hp-${uid} glass grid size-12 place-items-center rounded-full text-white transition-all duration-300 hover:bg-white hover:text-navy`}>
                 <ChevronLeft className="size-5" aria-hidden="true" />
               </button>
-              <button type="button" aria-label={labels.next} className={`hn-${uid} grid size-11 place-items-center rounded-full bg-white text-navy transition-transform duration-300 hover:scale-105`}>
-                <ChevronRight className="size-5" aria-hidden="true" />
+              <button type="button" aria-label={labels.next} className={`hn-${uid} group relative grid size-14 place-items-center rounded-full text-white`}>
+                <svg aria-hidden="true" viewBox="0 0 56 56" className="absolute inset-0 -rotate-90">
+                  <circle cx="28" cy="28" r="25" fill="none" stroke="rgb(255 255 255 / .25)" strokeWidth="2" />
+                  <circle ref={ring} cx="28" cy="28" r="25" fill="none" stroke="url(#hr-${uid})" strokeWidth="2.5" strokeLinecap="round" strokeDasharray={CIRC} strokeDashoffset={CIRC} />
+                  <defs>
+                    <linearGradient id={`hr-${uid}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8be6df" /><stop offset="1" stopColor="#a7f3d0" /></linearGradient>
+                  </defs>
+                </svg>
+                <span className="grid size-11 place-items-center rounded-full bg-white text-navy transition-transform duration-300 group-hover:scale-105">
+                  <ChevronRight className="size-5" aria-hidden="true" />
+                </span>
               </button>
             </div>
           </div>

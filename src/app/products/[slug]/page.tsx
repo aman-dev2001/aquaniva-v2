@@ -83,8 +83,8 @@ export default async function ProductDetail({ params }: Props) {
         <div className="container-x">
           <h2 className="text-3xl font-bold tracking-tight">{t.other}</h2>
           <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-            {others.map((p) => (
-              <li key={p.slug}><ProductCard product={p} locale={locale} labels={{ viewDetails: dict.common.viewDetails, enquireNow: dict.common.enquireNow, subjectPrefill: dict.form.subjectPrefill }} /></li>
+            {others.map((p, i) => (
+              <li key={p.slug}><ProductCard index={i} product={p} locale={locale} labels={{ viewDetails: dict.common.viewDetails, enquireNow: dict.common.enquireNow, subjectPrefill: dict.form.subjectPrefill }} /></li>
             ))}
           </ul>
         </div>

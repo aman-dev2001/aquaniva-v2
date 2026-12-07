@@ -13,6 +13,7 @@ import { GallerySection } from "@/components/home/GallerySection";
 import { StatisticsSection } from "@/components/home/StatisticsSection";
 import { Testimonials } from "@/components/home/Testimonials";
 import { NewsSection } from "@/components/home/NewsSection";
+import { CtaSection } from "@/components/common/CtaSection";
 import { ProjectsSection } from "@/components/home/ProjectsSection";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -58,6 +59,14 @@ export default async function HomePage() {
         }}
       />
       <NewsSection locale={locale} dict={dict} />
+      <CtaSection
+        eyebrow={dict.cta.eyebrow}
+        title={dict.cta.title}
+        text={dict.cta.text}
+        primary={{ label: dict.cta.primary, href: "/contact" }}
+        callLabel={dict.cta.call}
+        image="https://images.unsplash.com/photo-1607629194620-a9726803827c?auto=format&fit=crop&w=1600&q=75"
+      />
     </>
   );
 }

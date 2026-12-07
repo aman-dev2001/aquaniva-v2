@@ -47,10 +47,10 @@ export default async function NewsPage() {
         <div className="container-x border-t border-line pt-14">
           <h2 className="sr-only">{t.title}</h2>
           <ArticleFilter
-            cards={rest.map((a) => ({
+            cards={rest.map((a, i) => ({
               key: a.slug,
               category: a.category,
-              node: <ArticleCard article={a} locale={locale} categoryLabel={dict.categories.articles[a.category]} readMore={dict.common.readMore} />,
+              node: <ArticleCard index={i} article={a} locale={locale} categoryLabel={dict.categories.articles[a.category]} readMore={dict.common.readMore} />,
             }))}
             categories={cats.map((c) => ({ key: c, label: dict.categories.articles[c] }))}
             labels={{ all: dict.common.all, filter: dict.common.category, empty: t.empty }}

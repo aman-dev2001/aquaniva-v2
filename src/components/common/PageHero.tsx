@@ -48,11 +48,12 @@ export function PageHero({ title, lead, eyebrow, crumbs, images, align = "left",
       {/* readability overlays (above the photos, below the text) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]">
         {center ? (
-          <div className="absolute inset-0 bg-navy-950/55" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#052a35]/70 via-[#053742]/55 to-[#052a35]/75" />
         ) : (
-          <div className="absolute inset-0 bg-gradient-to-r from-navy-950/85 via-navy-950/50 to-navy-950/10 max-lg:bg-navy-950/55 max-lg:bg-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#041d26]/90 via-[#053742]/60 to-[#076e88]/10 max-lg:bg-[#041d26]/60 max-lg:bg-none" />
         )}
-        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-navy-950/60 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#041d26]/60 to-transparent" />
+        <div className="absolute -top-40 -left-40 size-[36rem] rounded-full bg-aqua/20 blur-3xl" />
         <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-navy-950/75 to-transparent" />
       </div>
 
@@ -94,7 +95,7 @@ export function HeroTitle({ lines, highlight }: { lines: string[]; highlight?: n
     <>
       {lines.map((l, i) => (
         <span key={i} className="line">
-          <span className={cn(i === highlight && "text-[#8be6df]")} style={{ animationDelay: `${i * 110}ms` }}>{l}</span>
+          <span className={cn(i === highlight && "text-gradient-lagoon")} style={{ animationDelay: `${i * 110}ms` }}>{l}</span>
         </span>
       ))}
     </>

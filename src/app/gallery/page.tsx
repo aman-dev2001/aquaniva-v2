@@ -46,14 +46,17 @@ export default async function GalleryPage() {
           <div className="mt-10">
             <Carousel
               labels={{ previous: dict.common.previous, next: dict.common.next, region: t.featuredTitle }}
-              itemClassName="w-[86%] sm:w-[62%] lg:w-[48%]"
+              perView={{ base: 1.08, sm: 1.4, lg: 1.75 }}
+              centered
+              loop
+              autoplay={4500}
               items={featured
                 .map((id) => galleryItems.find((g) => g.id === id))
                 .filter((g): g is NonNullable<typeof g> => Boolean(g))
                 .map((g) => ({
                   key: g.id,
                   node: (
-                    <figure className="group relative aspect-[16/10] overflow-hidden rounded-[1.75rem] bg-surface">
+                    <figure className="group relative aspect-[16/10] overflow-hidden rounded-[2rem] bg-surface shadow-lift">
                       <Image src={g.src} alt={g.alt[locale]} fill sizes="(min-width: 1024px) 48vw, 86vw" quality={70} className="object-cover transition-transform duration-[900ms] ease-out-soft group-hover:scale-[1.05]" />
                       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy/65 via-transparent to-transparent" />
                       <figcaption className="absolute inset-x-6 bottom-5 text-white">

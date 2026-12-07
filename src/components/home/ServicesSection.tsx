@@ -11,22 +11,28 @@ import { ServiceCard } from "@/components/services/ServiceCard";
 export function ServicesSection({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const t = dict.servicesSection;
   return (
-    <section className="section-y">
-      <div className="container-x">
-        <SectionHeading eyebrow={t.eyebrow} title={t.title} text={t.text} align="center" />
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <section className="section-y relative overflow-hidden">
+      <div aria-hidden="true" className="absolute top-1/4 -left-40 size-[30rem] rounded-full bg-emerald/[0.07] blur-3xl" />
+      <div className="container-x relative grid gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <SectionHeading eyebrow={t.eyebrow} title={t.title} text={t.text} />
+            <ButtonLink href={href(locale, "/solutions")} className="mt-8">
+              {t.cta}
+              <ArrowRight className="size-4 transition-transform group-hover/btn:translate-x-1" aria-hidden="true" />
+            </ButtonLink>
+            <div aria-hidden="true" className="mt-10 hidden grid-cols-3 gap-2 lg:grid">
+              {["from-ocean to-aqua", "from-aqua to-emerald", "from-sky to-ocean"].map((g) => <span key={g} className={`h-1.5 rounded-full bg-gradient-to-r ${g}`} />)}
+            </div>
+          </div>
+        </div>
+        <ul className="grid gap-6 sm:grid-cols-2 lg:col-span-8">
           {services.map((s, i) => (
-            <Reveal as="li" key={s.slug} delay={(i % 3) * 0.07}>
+            <Reveal as="li" key={s.slug} delay={(i % 2) * 0.08} className={i % 2 === 1 ? "sm:translate-y-10" : ""}>
               <ServiceCard service={s} locale={locale} learnMore={dict.common.learnMore} index={i} />
             </Reveal>
           ))}
         </ul>
-        <div className="mt-10 text-center">
-          <ButtonLink href={href(locale, "/solutions")} variant="outline">
-            {t.cta}
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </ButtonLink>
-        </div>
       </div>
     </section>
   );
